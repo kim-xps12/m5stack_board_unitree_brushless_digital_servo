@@ -2,7 +2,9 @@
 
 The fill keeps the zone clearance from each item; when what is left between that and the zone outline is
 narrower than the zone's minimum width, the fill drops it there and the pour edge gets a notch (and the
-neighbouring pour a bump). Reports every strip narrower than the limit.
+neighbouring pour a bump). Reports every strip narrower than the limit. A track segment with an end outside the
+outline is not counted: it cuts across the pour instead of running beside its edge. Rule areas (keepouts) have no
+fill and are skipped.
 usage: slivercheck.py <board.kicad_pcb> [limit mm (default 0.5)]
 Exit status 1 when a strip is narrower than the limit.
 """
@@ -45,11 +47,16 @@ def items(layer):
 bad = 0
 rows = []
 for z in b.Zones():
+    if z.GetIsRuleArea():
+        continue
     clr, minw = T(z.GetLocalClearance() or 0), T(z.GetMinThickness())
     for layer in z.GetLayerSet().Seq():
         edges = [e for c in chains(z.Outline()) for e in c]
         for name, it in items(layer):
             if it.GetNetname() == z.GetNetname() or not z.Outline().Contains(it.GetPosition()):
+                continue
+            # a track segment that leaves the outline cuts the pour across instead of leaving a strip beside it
+            if name == 'track' and not z.Outline().Contains(it.GetEnd()):
                 continue
             shape = pcbnew.SHAPE_POLY_SET()
             it.TransformShapeToPolygon(shape, layer, 0, MM(0.005), pcbnew.ERROR_INSIDE)

@@ -1,0 +1,273 @@
+(footprint "Awinic_FCQFN-12_1.3x1.8mm_P0.4mm"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Awinic FCQFN-12, 1.3 x 1.8 mm body, 3 x 4 pads on a 0.4 mm grid (AW32901 / AW329xx OVP load switch). Copper pads 0.23 mm, non-solder-mask-defined, mask openings 0.33 mm (datasheet Apr. 2018 V1.0, solder mask details). 3D: the body of Texas DSBGA-12 1.36 x 1.86 mm (KiCad library) stands in for the FCQFN-12, which has no KiCad model")
+	(tags "FCQFN-12 AW32901")
+	(property "Reference" "REF**"
+		(at 0 -1.7 0)
+		(layer "F.SilkS")
+		(uuid "619b0306-2e5a-4909-be73-0a9979160774")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Awinic_FCQFN-12_1.3x1.8mm_P0.4mm"
+		(at 0 1.7 0)
+		(layer "F.Fab")
+		(uuid "eae1b1f5-7fad-46a2-808c-275b7ae19375")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d60efae4-9b20-4c16-9fbf-039daa8ebcd5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "93b5419a-a5eb-40af-9626-d75f2e375391")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -0.6 -0.65)
+		(end 0.9 -0.65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d05fb192-5bff-4b6d-a1ef-d04b3a2a683d")
+	)
+	(fp_line
+		(start 0.9 -0.65)
+		(end 0.9 0.65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "de669afb-d728-4969-8e5f-46a02e9e50ac")
+	)
+	(fp_line
+		(start 0.9 0.65)
+		(end -0.9 0.65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f263d1bc-aba0-4937-a0f2-0f27cb85eb1d")
+	)
+	(fp_line
+		(start -0.9 0.65)
+		(end -0.9 -0.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "925f345d-68da-4f16-8d6a-3a0a843a45b8")
+	)
+	(fp_line
+		(start -0.9 -0.35)
+		(end -0.6 -0.65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1111b857-5fa7-4511-a752-864b8add432e")
+	)
+	(fp_line
+		(start -1.15 -0.9)
+		(end 1.15 -0.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c0a19700-0311-49de-ac2b-a3857b2cf104")
+	)
+	(fp_line
+		(start 1.15 -0.9)
+		(end 1.15 0.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "16fa92c4-d3e1-4f2b-8f3c-035a3e1ccfde")
+	)
+	(fp_line
+		(start 1.15 0.9)
+		(end -1.15 0.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bc7a86c6-6f68-4af0-b6b3-b0c37c9b253a")
+	)
+	(fp_line
+		(start -1.15 0.9)
+		(end -1.15 -0.9)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "2bab53af-8648-4f02-b6dc-67c940e1baaa")
+	)
+	(fp_line
+		(start -0.8 -0.8)
+		(end 0.9 -0.8)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3c72b40d-aabe-4994-b1c8-898f4d374f0c")
+	)
+	(fp_line
+		(start -0.9 0.8)
+		(end 0.9 0.8)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6a2bfbd8-17ab-45f4-9fc8-e650b59619f9")
+	)
+	(fp_line
+		(start -1.15 -0.8)
+		(end -1.15 -0.35)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "24c0cace-58e9-4c8c-a09f-32ec02894988")
+	)
+	(pad "A1" smd circle
+		(at -0.6 -0.4)
+		(size 0.23 0.23)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "b97d0439-2145-412c-8687-8575265e7059")
+	)
+	(pad "A2" smd circle
+		(at -0.2 -0.4)
+		(size 0.23 0.23)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "43ef83f4-8acf-47d8-b038-e71c7325329b")
+	)
+	(pad "A3" smd circle
+		(at 0.2 -0.4)
+		(size 0.23 0.23)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "0fc7ae42-1221-4af8-98fc-414fdec83406")
+	)
+	(pad "A4" smd circle
+		(at 0.6 -0.4)
+		(size 0.23 0.23)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "821cbbb8-5d7b-4638-bfc9-1c8e6e08984b")
+	)
+	(pad "B1" smd circle
+		(at -0.6 0)
+		(size 0.23 0.23)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "556fed3d-7e17-498d-ba9b-bbebfc3280b8")
+	)
+	(pad "B2" smd circle
+		(at -0.2 0)
+		(size 0.23 0.23)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "9ea58f48-d6ca-454c-ba38-58a9f087e9bb")
+	)
+	(pad "B3" smd circle
+		(at 0.2 0)
+		(size 0.23 0.23)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "99d5971a-0ed8-4206-a433-f51695bed5c1")
+	)
+	(pad "B4" smd circle
+		(at 0.6 0)
+		(size 0.23 0.23)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "3b93e723-ec16-4ac8-9c3e-5b498eee9c7f")
+	)
+	(pad "C1" smd circle
+		(at -0.6 0.4)
+		(size 0.23 0.23)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "54dae7b1-1eb4-4ba3-a63d-f3f0e6f3eae0")
+	)
+	(pad "C2" smd circle
+		(at -0.2 0.4)
+		(size 0.23 0.23)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "424710c4-e61e-4a68-a980-6d0284ce7172")
+	)
+	(pad "C3" smd circle
+		(at 0.2 0.4)
+		(size 0.23 0.23)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "25a3a4d4-251d-4d8d-aa67-d1c6edb3e11f")
+	)
+	(pad "C4" smd circle
+		(at 0.6 0.4)
+		(size 0.23 0.23)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "b74f7d1b-77c4-4f7b-a14d-4e7d81a6a706")
+	)
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Package_BGA.3dshapes/Texas_DSBGA-12_1.36x1.86mm_Layout3x4_P0.5mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 90)
+		)
+	)
+)

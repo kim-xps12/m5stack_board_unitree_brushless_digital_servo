@@ -37,7 +37,7 @@ tools/render_images.sh --readme   # 中身が変わった README の画像を do
   - 保存の前にゾーンを塗り直す (`pcbnew.ZONE_FILLER(board).Fill(board.Zones())`)。ガーバーは保存済みの塗りをそのまま出力する。
   - 保存で `.kicad_pro` が書き直されたら、意図しない差分を戻す。
 - **作業用のスクリプトと中間ファイル**: `work/` に置く。
-- **部品を足すとき**: フットプリントは `Library.pretty` にコピーしてシルクの線幅を 0.15 mm にしたものを使う。`LCSC` フィールドに品番を入れる。
+- **部品を足すとき**: フットプリントは `Library.pretty` にコピーしてシルクの線幅を 0.15 mm にしたものを使う。KiCad 標準にない回路図記号は `Library.kicad_sym` に作る。`LCSC` フィールドに品番を入れる。
 - **品番やフットプリントを変えたら**: `tools/jlcpcb_export.py` の `CORRECTION` を求め直す (`docs/design.md` §5)。
 - **部品、ピン配置、ネットを意図して変えたら**: `tools/checks/pincheck.py` の仕様表 (`SPEC`) も、データシートを見て直す。今の状態から写さない。
 - **DRC と ERC**: 警告も含めて 0 件を保つ。
