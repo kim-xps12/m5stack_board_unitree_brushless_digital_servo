@@ -109,6 +109,8 @@
   - U1・U3・U4 (74LVC1G は Basic と Preferred に代わりがなく、74HC は 3.3 V で遅い)、C7、コネクタは Extended のまま (計 7 品番)。
   - ホストへの 5 V で、U5、U6、L1 の 3 品番が Extended として増えた (計 10 品番)。D2、コンデンサ、抵抗は Basic。
 - **Standard PCBA で発注する (2026-11-30、ユーザ決定)**: U6 の AW32901FCR (C407920) は、JLCPCB の Standard PCBA でしか実装できない。U6 を P1405A (Prisemi、C918802、Economic PCBA で実装できる) に替えた版も試作したが (2026-11-22)、main には AW32901FCR の版を入れる。P1405A の版はブランチ `trial/u6-p1405a` に置く (回路図は直していない)。
+  - **このブランチ (`trial/u6-p1405a`) の状態**: 基板の U6 だけが P1405A (`Prisemi_DFN-6-2EP_2x2mm_P0.65mm`、データシートの推奨パッドから作成) で、配線は U6 のまわりだけ変えた。`tools/jlcpcb_export.py` の `CORRECTION` に C918802 (270°、JLCPCB のランドパターンはピン 1 が左下) を足した。出力される BOM、CPL、ガーバーは、2026-11-22 の試作の発注ファイルと同じ (ガーバーは作成日時の行を除く)。
+  - 回路図の U6 は AW32901 のままなので、`tools/check_all.sh` は NG になる (DRC の回路図との照合でフットプリントの違い 20 件、pincheck で U6 の LCSC 番号とピン)。CPL の照合も、`work/jlc/` に C918802 の照合用の対応がないので止まる。試作のときの U6 の照合 (`work/trial_u6_p1405a/verify_u6.py`) では、パッドの中心のずれは最大 0.03 mm だった。README の BOM と発注の説明は、AW32901 の版のまま。
   - 品番やフットプリントを変えたら、補正を求め直し、照合をやり直す。照合に使うランドパターンは `work/jlc/` にある (git 管理外)。
 - **F1**: BOM のコメントは値 (ヒューズの定格) ではなく「XF-508P-B-B fuse holder (fuse not included)」にする (`tools/jlcpcb_export.py` の `COMMENT`)。ヒューズ本体は JLCPCB では実装しない。
 - **出力は `tools/jlcpcb_export.py` だけを使う**: KiCad のプラグイン (Fabrication Toolkit など) や基板ファイルの直接アップロードは、フットプリント名ごとの一律の補正しかしないので、C7 (極性)、U4 (90°)、J3〜J7 (180°) が誤る (2026-10-12 に確認)。

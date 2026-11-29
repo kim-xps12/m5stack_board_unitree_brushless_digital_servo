@@ -38,6 +38,7 @@ CORRECTION = {
     'C428721': (0, (2.5, 0)),      # Amass XT30UPB-M (pin 1 = -)
     'C5383002': (270, (0, 0)),     # LMR51420YDDCR     SOT-23-6, drawn pin 1 bottom-left
     'C407920': (0, (0, 0)),        # AW32901FCR        FCQFN-12, pin A1 top left, as in KiCad
+    'C918802': (270, (0, 0)),      # P1405A (Prisemi)  DFN2x2-6L, drawn pin 1 bottom-left
     'C22452': (0, (0, 0)),         # SS54 (MDD) SMA: cathode on the left, as in KiCad (JLCPCB numbers it pin 2)
     'C408410': (180, (0, 0)),      # Sunlord MWSA0503S-4R7MT: pad 1 on the other side (no polarity)
 }
