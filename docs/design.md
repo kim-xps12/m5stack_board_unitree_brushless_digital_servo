@@ -49,7 +49,7 @@
 
 | ルール | 理由 |
 | --- | --- |
-| 部品本体 (F.Fab の外形) を基板端から 2.5 mm 以上離す (今は約 3.0 mm) | JLCPCB の組立規約。Economic PCBA をエッジレールなしで発注できる |
+| 部品本体 (F.Fab の外形) を基板端から 2.5 mm 以上離す (今は約 3.0 mm) | JLCPCB の組立規約 (実装の等級を問わない)。2026-10-12 には、Economic PCBA をエッジレールなしで発注するための条件として決めた。今は U6 のために Standard PCBA で発注する (§5)。Standard PCBA では、70 × 70 mm より小さいこの基板に、JLCPCB が 5 mm のエッジレールを 2 辺に付ける (JLCPCB の PCBA の FAQ、2026-11-30 に確認) |
 | 取り付け穴の中心から半径 3.5 mm 以内に、両面とも GND 以外の銅を置かない | 裏面のネジ頭、ワッシャ、金属スペーサが BAT に触れないようにする |
 | サーボポートは 90° 回して下辺に 6.0 mm 間隔で一列。上から signal・BAT・GND の列 | 配置が揃い、BAT と GND を太く短い直線で結べる。間隔は、端子名のシルクを左下の穴のネジ座面 (φ7 mm) の外に置ける値 |
 | 端子名「Sig / BAT / GND」は J3 の左に 1 組だけ | 5 個は並列なので、1 か所で分かる |
@@ -108,6 +108,7 @@
   - D1 は同じ型番の Preferred Extended 品 (C7502691) に、U2 は DYNAMIXEL 版から流用していた AP7333-33SAG (Extended、在庫が少ない) を Basic の XC6206P332MR-G (C5446) に替えた。XC6206 はピン配置が違う (1 = GND、2 = 出力、3 = 入力) ので、回路図の記号と U2 まわりの配線を替えた。
   - U1・U3・U4 (74LVC1G は Basic と Preferred に代わりがなく、74HC は 3.3 V で遅い)、C7、コネクタは Extended のまま (計 7 品番)。
   - ホストへの 5 V で、U5、U6、L1 の 3 品番が Extended として増えた (計 10 品番)。D2、コンデンサ、抵抗は Basic。
+- **Standard PCBA で発注する (2026-11-30、ユーザ決定)**: U6 の AW32901FCR (C407920) は、JLCPCB の Standard PCBA でしか実装できない。U6 を P1405A (Prisemi、C918802、Economic PCBA で実装できる) に替えた版も試作したが (2026-11-22)、main には AW32901FCR の版を入れる。P1405A の版はブランチ `trial/u6-p1405a` に置く (回路図は直していない)。
   - 品番やフットプリントを変えたら、補正を求め直し、照合をやり直す。照合に使うランドパターンは `work/jlc/` にある (git 管理外)。
 - **F1**: BOM のコメントは値 (ヒューズの定格) ではなく「XF-508P-B-B fuse holder (fuse not included)」にする (`tools/jlcpcb_export.py` の `COMMENT`)。ヒューズ本体は JLCPCB では実装しない。
 - **出力は `tools/jlcpcb_export.py` だけを使う**: KiCad のプラグイン (Fabrication Toolkit など) や基板ファイルの直接アップロードは、フットプリント名ごとの一律の補正しかしないので、C7 (極性)、U4 (90°)、J3〜J7 (180°) が誤る (2026-10-12 に確認)。
