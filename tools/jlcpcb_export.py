@@ -36,6 +36,10 @@ CORRECTION = {
     'C5446': (180, (0, 0)),        # XC6206P332MR-G    SOT-23
     'C131339': (180, (2.0, 0)),    # JST B3B-PH-K-S: pin 1 on the other side, origin at the body centre
     'C428721': (0, (2.5, 0)),      # Amass XT30UPB-M (pin 1 = -)
+    'C5383002': (270, (0, 0)),     # LMR51420YDDCR     SOT-23-6, drawn pin 1 bottom-left
+    'C407920': (0, (0, 0)),        # AW32901FCR        FCQFN-12, pin A1 top left, as in KiCad
+    'C22452': (0, (0, 0)),         # SS54 (MDD) SMA: cathode on the left, as in KiCad (JLCPCB numbers it pin 2)
+    'C408410': (180, (0, 0)),      # Sunlord MWSA0503S-4R7MT: pad 1 on the other side (no polarity)
 }
 # BOM comment instead of the value, where the value names something JLCPCB does not supply
 COMMENT = {

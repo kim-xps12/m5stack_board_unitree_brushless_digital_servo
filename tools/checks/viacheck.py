@@ -4,6 +4,7 @@ There the pour merges with the via, so the via shows as a bulge in the pour edge
 - beside another net's track (the track's clearance), and
 - near the outline of another net's zone that the via sits outside of: that zone keeps its clearance from
   the via, so its fill steps back around it (and the via's pour bulges into the gap between the two pours).
+Rule areas (keepouts) have no fill and are skipped.
 usage: viacheck.py <board.kicad_pcb> [tolerance mm (default 0.05)]
 Exit status 1 when a bulge exceeds the tolerance.
 """
@@ -26,8 +27,9 @@ def xy(v): return (T(v.x), T(v.y))
 
 
 # pour clearance of each (net, layer)
+zones = [z for z in b.Zones() if not z.GetIsRuleArea()]
 pour = {}
-for z in b.Zones():
+for z in zones:
     for layer in z.GetLayerSet().Seq():
         pour[(z.GetNetname(), layer)] = T(z.GetLocalClearance() or 0)
 tracks = [t for t in b.GetTracks() if t.GetClass() == 'PCB_TRACK']
@@ -47,7 +49,7 @@ for v in b.GetTracks():
             bad += ng
             rows.append(f'{"NG" if ng else "ok"}  {v.GetNetname()} via ({p[0]:.2f}, {p[1]:.2f})  {t.GetLayerName()} '
                         f'{t.GetNetname()}  gap {gap:.3f} mm  bulge {clr - gap:.3f} mm')
-    for z in b.Zones():
+    for z in zones:
         if z.GetNetname() == v.GetNetname() or z.Outline().Contains(v.GetPosition()):
             continue
         for layer in z.GetLayerSet().Seq():
