@@ -1,5 +1,7 @@
 # Unitree Servo UART Board for M5Stack
 
+![実物の基板 / The actual board](docs/actual_board.jpeg)
+
 ## About
 M5Stack (AtomS3R など) から Unitree J288 / S288 ブラシレスデジタルサーボを操作するためのオリジナル基板です．KiCad 9 で設計しました．
 サーボのバスは 1 本の信号線で送受信する半二重の TTL バス (8N1，4 Mbps) です．この基板は 4 Mbps だけを扱います．サーボのボーレートは，使う前に Unitree の公式ツールで 4 Mbps に変更しておいてください．送信と受信の切り替えは，基板が TX 信号から自動で行います．マイコン側に方向制御用のピンは要りません．ロジックはすべて 3.3 V です．
