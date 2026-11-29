@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Unitree Servo UART Board")
-		(date "2026-10-12")
-		(rev "1.0")
+		(date "2026-11-21")
+		(rev "2.0")
 		(company "B-SKY Lab")
 	)
 	(lib_symbols

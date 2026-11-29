@@ -10907,7 +10907,7 @@
 			(justify right)
 		)
 	)
-	(gr_text "Unitree Servo\nUART Board v1.0\nby B-SKY Lab"
+	(gr_text "Unitree Servo\nUART Board v2.0\nby B-SKY Lab"
 		(at 160 114.3 0)
 		(layer "B.SilkS")
 		(uuid "b705e3f6-e789-402d-a382-4f9674f43a7b")
