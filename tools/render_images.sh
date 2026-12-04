@@ -14,6 +14,7 @@ ROOT=$PWD
 N=m5stack_board_unitree_brushless_digital_servo
 KC=${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}
 PY=${KICAD_PYTHON:-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3}
+HARNESS=${PCB_HARNESS:-$HOME/Projects/fff-robot-design-harness}   # the author's harness (render_dimensions.py)
 OUT=$ROOT/production/images
 mkdir -p "$OUT/readme"
 TMP=$(mktemp -d)
@@ -51,8 +52,8 @@ cd readme
 magick ../5_3d_iso_front.png -crop 1540x1140+200+120 +repage -resize 1200x unitree_3d.png
 magick ../4_3d_top.png -crop 1430x1025+280+175 +repage -resize 1100x unitree_3d_top.png
 pdftoppm -r 150 -png -singlefile "$TMP/sch.pdf" unitree_schematic
-# dimension drawing: outline, corner radius, mounting holes MH1-MH4, read from the board (copy of the harness script)
-"$PY" "$ROOT/tools/render_dimensions.py" "$ROOT/$N.kicad_pcb" --prefix=MH --out=unitree_layout.png >"$TMP/dim.log" 2>&1 ||
+# dimension drawing: outline, corner radius, mounting holes MH1-MH4, read from the board (harness skill pcb-layout)
+"$PY" "$HARNESS/skills/pcb-layout/scripts/render_dimensions.py" "$ROOT/$N.kicad_pcb" --prefix=MH --out=unitree_layout.png >"$TMP/dim.log" 2>&1 ||
     { grep -v "wxApp\|Debug" "$TMP/dim.log"; exit 1; }
 
 echo "screenshots: $OUT"

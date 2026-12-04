@@ -98,7 +98,7 @@ JLCPCB の部品実装 (PCBA) にそのまま発注できるように作って�
 /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 tools/jlcpcb_export.py
 ```
 
-- `gerber_jlcpcb.zip`: ガーバーとドリル
+- `gerber_jlcpcb.zip`: ガーバー，穴のファイルと穴の位置の図 (JLCPCB の KiCad 用の手順と同じ形式)
 - `bom_jlcpcb.csv`: BOM
 - `cpl_jlcpcb.csv`: 部品の配置 (JLCPCB のランドパターンに合わせて回転と原点を補正済み)
 
