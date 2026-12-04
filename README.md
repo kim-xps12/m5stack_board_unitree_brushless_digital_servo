@@ -56,7 +56,7 @@ JLCPCB の部品実装 (PCBA) にそのまま発注できるように作って�
 
 ## Layout
 
-![](docs/unitree_layout.png)
+![寸法図 (外形，角の R，取付穴の位置と直径)](docs/unitree_layout.png)
 
 ## BOM
 

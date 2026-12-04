@@ -4,7 +4,8 @@
 #   tools/render_images.sh            # screenshots -> production/images/ (README images -> production/images/readme/)
 #   tools/render_images.sh --readme   # also copy the README images whose content changed into docs/
 #
-# Needs KiCad 9 (kicad-cli), rsvg-convert, ImageMagick 7 (magick) and pdftoppm (poppler).
+# Needs KiCad 9 (kicad-cli and its bundled Python), rsvg-convert, ImageMagick 7 (magick), pdftoppm (poppler) and a
+# font with Japanese glyphs for the dimension drawing (Hiragino Sans on macOS).
 # The oblique 3D views are tilted 30 degrees from the top so that the silkscreen reads naturally.
 set -eu
 cd "$(dirname "$0")/.."
@@ -12,7 +13,7 @@ cd "$(dirname "$0")/.."
 ROOT=$PWD
 N=m5stack_board_unitree_brushless_digital_servo
 KC=${KICAD_CLI:-/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli}
-FONT=${FONT:-/System/Library/Fonts/Helvetica.ttc}
+PY=${KICAD_PYTHON:-/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3}
 OUT=$ROOT/production/images
 mkdir -p "$OUT/readme"
 TMP=$(mktemp -d)
@@ -50,18 +51,9 @@ cd readme
 magick ../5_3d_iso_front.png -crop 1540x1140+200+120 +repage -resize 1200x unitree_3d.png
 magick ../4_3d_top.png -crop 1430x1025+280+175 +repage -resize 1100x unitree_3d_top.png
 pdftoppm -r 150 -png -singlefile "$TMP/sch.pdf" unitree_schematic
-svg --black-and-white -l F.Silkscreen,Edge.Cuts -o "$TMP/o.svg"
-rsvg-convert -w 2000 -b white "$TMP/o.svg" -o "$TMP/o.png"
-magick "$TMP/o.png" -bordercolor white -border 170x170 -background white -gravity north -extent 2340x1840 -gravity northwest \
-    -font "$FONT" -fill black -stroke black -strokewidth 3 \
-    -draw "line 170,80 2170,80" -draw "line 170,60 170,100" -draw "line 2170,60 2170,100" \
-    -draw "line 70,170 70,1571" -draw "line 50,170 90,170" -draw "line 50,1571 90,1571" \
-    -draw "line 370,1660 1970,1660" -draw "line 370,1640 370,1680" -draw "line 1970,1640 1970,1680" \
-    -draw "line 2260,370 2260,1370" -draw "line 2240,370 2280,370" -draw "line 2240,1370 2280,1370" \
-    -stroke none -pointsize 40 -annotate +1080+60 "50.0" -annotate +1100+1720 "40.0" \
-    -annotate 270x270+50+940 "35.0" -annotate 270x270+2320+920 "25.0" \
-    -pointsize 34 -annotate +190+1810 "unit: mm    M3 mounting holes (3.2 mm) x 4, 5.0 mm from the board edges" \
-    unitree_layout.png
+# dimension drawing: outline, corner radius, mounting holes MH1-MH4, read from the board (copy of the harness script)
+"$PY" "$ROOT/tools/render_dimensions.py" "$ROOT/$N.kicad_pcb" --prefix=MH --out=unitree_layout.png >"$TMP/dim.log" 2>&1 ||
+    { grep -v "wxApp\|Debug" "$TMP/dim.log"; exit 1; }
 
 echo "screenshots: $OUT"
 if [ "${1:-}" = "--readme" ]; then
