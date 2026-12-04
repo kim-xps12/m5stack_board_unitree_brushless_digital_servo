@@ -26,13 +26,14 @@ This board connects Unitree J288 / S288 brushless digital servos to an M5Stack c
 
 | コネクタ | 部品 | ピン |
 | --- | --- | --- |
-| J2 (M5Stack と接続) | Grove，HY2.0-4P | Rx = 基板からの受信データ (M5Stack の RX へ)，Tx = M5Stack の TX から，V = 5 V (サーボ電源から作った 5 V を M5Stack へ出す)，G = GND |
+| J2 (M5Stack と接続) | Grove，HY2.0-4P | Rx = M5Stack の TX から (基板が受け取る)，Tx = M5Stack の RX へ (基板が送り出す)，V = 5 V (サーボ電源から作った 5 V を M5Stack へ出す)，G = GND |
 | J1 (サーボ電源) | XT30UPB-M | + = BAT (F1 を通ってサーボへ)，− = GND |
 | F1 (ヒューズ) | ミニ平型ヒューズのホルダー (XFCN XF-508P-B-B) | J1 の + とサーボの BAT の間．ヒューズは付属しません |
 | J3〜J7 (サーボ) | JST PH 2.0 3 ピン | 1 = GND，2 = BAT，3 = Signal (サーボ本体のコネクタと同じ番号) |
 | TP1 | テストパッド | 送信イネーブル信号 (TXEN) の確認用 |
 
-- J2 の並びは M5Stack の PORT.C (黄 = TX，白 = RX) と同じです．ストレートの Grove ケーブルでつなぎます．AtomS3R では G2 が TX，G1 が RX です．
+- J2 の並びは M5Stack の PORT.C (黄 = M5Stack の TX，白 = M5Stack の RX) に合わせてあります．ストレートの Grove ケーブルでつなぎます．AtomS3R では G2 (黄) が TX，G1 (白) が RX です．
+- J2 のシルクの Rx と Tx は，M5Stack の Unit GPS と同じく，基板から見た名前です．Rx (黄) で M5Stack の TX を受け取り，Tx (白) から M5Stack の RX へ送ります．
 - J3〜J7 は 5 個とも並列です．サーボ本体のコネクタと同じピン番号なので，サーボに付属の PH 2.0 ケーブル (両端の同じ番号のピン同士がつながるもの) をそのまま挿せます．
 - F1 にはミニ平型ヒューズ (自動車用，32 V) を差します．ヒューズは基板に付いていないので，カー用品店などで用意してください．定格は，つなぐサーボの最大電流の合計の 1.33 倍以上を目安に選びます．J288 を 5 台つなぐなら 15 A，1〜2 台なら 5 A です．J1 の XT30 の定格に合わせ，15 A より大きいヒューズは使わないでください．
 - F1 は基板と電源配線の短絡から守るためのものです．1 つのポートだけに流れる過電流 (PH は 1 ピン 2 A) は防げません．
@@ -42,6 +43,8 @@ This board connects Unitree J288 / S288 brushless digital servos to an M5Stack c
   - USB を先に挿してから，サーボ電源を入れる (USB-C の PC は，先に 5 V がかかっていると接続しないことがあります)．
   - サーボ電源を入れたまま，電源の切れた PC やハブに USB をつながない (基板の 5 V がそちらへ流れ込みます)．
   - 心配な場合は，5 V の線を切ってデータだけを通す USB アダプタを使う．
+
+The pins of J2 follow PORT.C of the M5Stack (yellow = TX of the M5Stack, white = RX of the M5Stack): connect them with a straight Grove cable. On the AtomS3R, G2 (yellow) is TX and G1 (white) is RX. The labels Rx and Tx on J2 name the pins of this board, as on the M5Stack Unit GPS: Rx (yellow) receives from TX of the M5Stack, and Tx (white) sends to RX of the M5Stack.
 
 When J1 has the servo supply, the board makes 5 V and powers the M5Stack through V of J2 (up to 0.5 A). V of J2 is about 4.7 V at 0.5 A (calculated), because a diode that blocks back-feed drops a few tenths of a volt. Without the servo supply, the board logic runs from the 5 V of the M5Stack as before; that 5 V cannot flow into the servo supply. The AtomS3R connects its USB 5 V to the 5 V of its Grove port. With a PC, plug in USB first and then turn on the servo supply (a USB-C PC may not connect when 5 V is already there), and do not connect USB to a PC or hub that is turned off while the servo supply is on (the 5 V of the board would flow into it). If in doubt, use a USB adapter that cuts the 5 V line and passes data only.
 

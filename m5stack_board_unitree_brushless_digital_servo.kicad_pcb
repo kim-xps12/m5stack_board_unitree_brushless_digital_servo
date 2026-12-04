@@ -10827,7 +10827,7 @@
 		(layer "Edge.Cuts")
 		(uuid "e3090a81-2abc-4c4f-94b3-19f3abedcec1")
 	)
-	(gr_text "Tx"
+	(gr_text "Rx"
 		(at 143.3 111.95 0)
 		(layer "F.SilkS")
 		(uuid "1df8ac35-fc02-46b8-83ea-47b90d95f1d0")
@@ -10873,7 +10873,7 @@
 			(justify right)
 		)
 	)
-	(gr_text "Rx"
+	(gr_text "Tx"
 		(at 141.3 111.95 0)
 		(layer "F.SilkS")
 		(uuid "e9e02362-9cd3-4c08-9612-cbb0452f13c0")
