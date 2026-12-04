@@ -4,7 +4,8 @@ Checks, for the schematic (netlist exported with kicad-cli) and for the board (p
 - every pin of every part is on the expected net, and the named pins have the expected function
   (so a swapped symbol, footprint or pin numbering shows up), with no missing or extra pins;
 - the LCSC part numbers;
-- the silkscreen next to the connectors: "Rx Tx V G" over the J2 pins, "+" / "-" beside the J1 pins,
+- the silkscreen next to the connectors: "Tx Rx V G" over the J2 pins (the board's own pins: pin 3
+  receives the host TX, pin 4 sends to the host RX, as M5Stack units name them), "+" / "-" beside the J1 pins,
   "Sig / BAT / GND" beside the rows of the servo ports.
 usage: pincheck.py <board.kicad_pcb> <schematic.kicad_sch>
 Exit status 1 on any mismatch.
@@ -77,7 +78,7 @@ SPEC = {
 SWAPPABLE = {'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'L1',                       # non-polarised: pin order does not matter
              'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13'}
 # silkscreen labels: text -> (ref, pin) it must sit next to
-LABELS = {'Rx': ('J2', '4'), 'Tx': ('J2', '3'), 'V': ('J2', '2'), 'G': ('J2', '1'),
+LABELS = {'Rx': ('J2', '3'), 'Tx': ('J2', '4'), 'V': ('J2', '2'), 'G': ('J2', '1'),
           'Sig': ('J3', '3'), 'BAT': ('J3', '2'), 'GND': ('J3', '1')}
 FP_LABELS = {('J1', '+'): '2', ('J1', '-'): '1'}
 
