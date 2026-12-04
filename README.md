@@ -43,8 +43,6 @@ This board connects Unitree J288 / S288 brushless digital servos to an M5Stack c
   - サーボ電源を入れたまま，電源の切れた PC やハブに USB をつながない (基板の 5 V がそちらへ流れ込みます)．
   - 心配な場合は，5 V の線を切ってデータだけを通す USB アダプタを使う．
 
-The Grove connector for the M5Stack series follows the pin assignment of PORT.C, and its Rx/Tx labels follow the end devices with PORT.C (e.g. [UnitGPS](https://docs.m5stack.com/en/unit/Unit_GPS)). Connect it with a straight Grove cable. On the AtomS3R, G2 is TX and G1 is RX.
-
 When J1 has the servo supply, the board makes 5 V and powers the M5Stack through V of J2 (up to 0.5 A). V of J2 is about 4.7 V at 0.5 A (calculated), because a diode that blocks back-feed drops a few tenths of a volt. Without the servo supply, the board logic runs from the 5 V of the M5Stack as before; that 5 V cannot flow into the servo supply. The AtomS3R connects its USB 5 V to the 5 V of its Grove port. With a PC, plug in USB first and then turn on the servo supply (a USB-C PC may not connect when 5 V is already there), and do not connect USB to a PC or hub that is turned off while the servo supply is on (the 5 V of the board would flow into it). If in doubt, use a USB adapter that cuts the 5 V line and passes data only.
 
 ## Specifications
